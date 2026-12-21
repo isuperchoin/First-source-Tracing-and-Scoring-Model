@@ -13,7 +13,7 @@ def _streams(seed: int):
 
 def generate_world(cfg: WorldConfig, seed: int) -> nx.DiGraph:
     rng = _streams(seed)
-    G = nx.Digraph()
+    G = nx.DiGraph()
 
     truth = CLAIMS[rng["truth"].integers(2)]
     false = "B" if truth == "A" else "A"
@@ -26,35 +26,35 @@ def generate_world(cfg: WorldConfig, seed: int) -> nx.DiGraph:
         G.add_node(node_id, **attrs)
         by_side[attrs["stance"]].append(node_id)
 
-    # 1. 1차 자료 Np개
+
     r = rng["primary"]
-    for j in range(cfg.Np):
+    for j in range(cfg.N_p):
         media = MEDIA[r.integers(len(MEDIA))]
-        lo, hi = cfg.pd_ranges[media]
+        lo, hi = cfg.P_dRange[media]
         pd = r.uniform(lo, hi)
         wrong = r.random() < pd
         add(f"P{j}", kind="primary", media=media, pd=pd,
             stance=false if wrong else truth, order=j, independent=False)
         
-    lo_c, hi_c = cfg.Rc
-    for i in range(cfg.N):
+    lo_c, hi_c = cfg.cite_range
+    for i in range(cfg.N_I):
         nid = f"I{i}"
-        order = cfg.Np + i
+        order = cfg.N_p + i
 
         u_nosrc, u_ind = rng["type"].random(2)
         X = int(rng["count"].integers(lo_c, hi_c + 1))
         media = MEDIA[rng["media"].integers(len(MEDIA))]
-        coin = CLAIMS[rng["nosource"].integers(2)]
+        coin = CLAIMS[rng["sourceless"].integers(2)]
         rc = rng["cite"]
 
 
-        if u_nosrc < cfg.Pxcite:
-            add(nid, kind="nosource", media=SOURCELESS_MEDIA, stance=coin,
+        if u_nosrc < cfg.p_xcite:
+            add(nid, kind="sourceless", media=SOURCELESS_MEDIA, stance=coin,
                 order=order, independent=False)
             continue
 
 
-        if u_ind < cfg.Pind:
+        if u_ind < cfg.p_ind:
             pool = by_side[truth]
             if not pool:
 
