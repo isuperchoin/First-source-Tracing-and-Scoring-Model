@@ -24,7 +24,7 @@ def generate_world(cfg: WorldConfig, seed: int) -> nx.DiGraph:
 
     def add(node_id, **attrs):
         G.add_node(node_id, **attrs)
-        by_side[attrs["stance"]].append(node_id)
+        by_side[attrs["claims"]].append(node_id)
 
 
     r = rng["primary"]
@@ -34,7 +34,7 @@ def generate_world(cfg: WorldConfig, seed: int) -> nx.DiGraph:
         pd = r.uniform(lo, hi)
         wrong = r.random() < pd
         add(f"P{j}", kind="primary", media=media, pd=pd,
-            stance=false if wrong else truth, order=j, independent=False)
+            claims=false if wrong else truth, order=j, independent=False)
         
     lo_c, hi_c = cfg.cite_range
     for i in range(cfg.N_I):
@@ -49,7 +49,7 @@ def generate_world(cfg: WorldConfig, seed: int) -> nx.DiGraph:
 
 
         if u_nosrc < cfg.p_xcite:
-            add(nid, kind="sourceless", media=SOURCELESS_MEDIA, stance=coin,
+            add(nid, kind="sourceless", media=SOURCELESS_MEDIA, claims=coin,
                 order=order, independent=False)
             continue
 
@@ -58,27 +58,27 @@ def generate_world(cfg: WorldConfig, seed: int) -> nx.DiGraph:
             pool = by_side[truth]
             if not pool:
 
-                add(nid, kind="primary", media=media, pd=0.0, stance=truth,
+                add(nid, kind="primary", media=media, pd=0.0, claims=truth,
                     order=order, independent=True)
                 continue
             m = min(X, len(pool))
             cited = [pool[t] for t in rc.choice(len(pool), size=m, replace=False)]
-            add(nid, kind="info", media=media, stance=truth,
+            add(nid, kind="info", media=media, claims=truth,
                 order=order, independent=True)
             G.add_edges_from((nid, c) for c in cited)
             continue
 
 
         existing = by_side["A"] + by_side["B"]
-        w = np.array([cfg.f if G.nodes[n]["stance"] == false else 1.0
+        w = np.array([cfg.f if G.nodes[n]["claims"] == false else 1.0
                       for n in existing])
         first = existing[rc.choice(len(existing), p=w / w.sum())]
-        stance = G.nodes[first]["stance"]
-        same = [n for n in by_side[stance] if n != first]
+        claims = G.nodes[first]["claims"]
+        same = [n for n in by_side[claims] if n != first]
         m = min(X - 1, len(same))
         extra = ([same[t] for t in rc.choice(len(same), size=m, replace=False)]
                  if m > 0 else [])
-        add(nid, kind="info", media=media, stance=stance,
+        add(nid, kind="info", media=media, claims=claims,
             order=order, independent=False)
         G.add_edges_from((nid, c) for c in [first] + extra)
 

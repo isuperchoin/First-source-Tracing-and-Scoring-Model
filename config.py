@@ -15,7 +15,7 @@ class WorldConfig:
     N_p: int = 5
     cite_range: tuple = (1, 3)
     p_xcite: float = 0.06
-    N_I: int = 50
+    N_I: int = 200
     p_ind: float = 0.0
     f: float = 1.4
     P_dRange: dict = field(default_factory=lambda: dict(P_d))
