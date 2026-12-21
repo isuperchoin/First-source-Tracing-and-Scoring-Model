@@ -7,8 +7,8 @@ class View:
         self._G = G
         self.start = tuple(start)
 
-    def claims(self, n):
-        return self._G.nodes[n]["claims"]
+    def claim(self, n):
+        return self._G.nodes[n]["claim"]
 
     def media(self, n):
         return self._G.nodes[n]["media"]

@@ -12,12 +12,12 @@ algo = AlgorithmConfig()
 view = make_view(G, algo.k, SEED)
 
 print(f"시드 {SEED}  (정답은 알고리즘에게 숨겨져 있음: {G.graph['truth']})")
-print("출발점 문서의 입장:", " ".join(view.stance(d) for d in view.start))
+print("출발점 문서의 입장:", " ".join(view.claims(d) for d in view.start))
 
 r = ftsm(view)
 print("\n도달한 원출처 (입장, 매체, 센 횟수):")
 for root, c in sorted(r.counts.items()):
-    print(f"  {root:5s} {view.stance(root)}  {view.media(root):12s} x{c}")
+    print(f"  {root:5s} {view.claims(root)}  {view.media(root):12s} x{c}")
 print(f"n_A={r.n_A}, n_B={r.n_B}  ->  P(A) = {r.p_A:.3f}")
 
 print("\n처리를 하나씩 껐을 때:")

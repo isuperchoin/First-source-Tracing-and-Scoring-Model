@@ -23,8 +23,8 @@ def summarize(cfg, seeds):
         nodes = G.nodes(data=True)
         prim = [d for _, d in nodes if d["kind"] == "primary"]
         docs = [d for _, d in nodes if d["kind"] != "primary"]
-        p_true = sum(d["claims"] == truth for d in prim)
-        d_true = sum(d["claims"] == truth for d in docs)
+        p_true = sum(d["claim"] == truth for d in prim)
+        d_true = sum(d["claim"] == truth for d in docs)
         depths, n_info = depth_to_primary(G)
         rows.append(dict(
             dag=nx.is_directed_acyclic_graph(G),

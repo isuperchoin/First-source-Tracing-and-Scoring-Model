@@ -1,6 +1,6 @@
 import networkx as nx
 
-from config import NO_SOURCE_MEDIA, AlgorithmConfig, WorldConfig
+from config import SOURCELESS_MEDIA, AlgorithmConfig, WorldConfig
 from ftsm.model import ftsm
 from world.generator import generate_world
 from world.retrieval import View, make_view
@@ -10,10 +10,10 @@ ON = AlgorithmConfig()
 
 
 def graph(nodes, edges):
-
+    """nodes: {이름: (입장, 매체)}, edges: [(인용하는 문서, 인용된 문서)]"""
     G = nx.DiGraph()
-    for n, (stance, media) in nodes.items():
-        G.add_node(n, stance=stance, media=media)
+    for n, (claim, media) in nodes.items():
+        G.add_node(n, claims=claim, media=media)
     G.add_edges_from(edges)
     return G
 
@@ -37,16 +37,16 @@ def test_shared_source():
               [("D1", "P"), ("D2", "P")])
     v = View(G, ["D1", "D2"])
     assert ftsm(v).n_A == 1
-    assert ftsm(v, ON.with_(dedup_shared=False)).n_A == 2
+    assert ftsm(v, ON.with_(dedup_shared_source=False)).n_A == 2
 
 
 def test_no_source():
 
-    G = graph({"D": ("B", NEWS), "S": ("B", NO_SOURCE_MEDIA)}, [("D", "S")])
+    G = graph({"D": ("B", NEWS), "S": ("B", SOURCELESS_MEDIA)}, [("D", "S")])
     v = View(G, ["D"])
     r = ftsm(v)
     assert (r.n_A, r.n_B) == (0, 0) and close(r.p_A, 0.5)
-    r = ftsm(v, ON.with_(ignore_no_source=False))
+    r = ftsm(v, ON.with_(ignore_sourceless=False))
     assert r.n_B == 1 and close(r.p_A, 0.30)
 
 
@@ -77,7 +77,7 @@ def test_start_is_primary():
     assert ftsm(View(G, ["P"])).n_A == 1
 
 
-def test_root_stance_not_citer():
+def test_root_claim_not_citer():
 
     G = graph({"D": ("A", NEWS), "P": ("B", NEWS)}, [("D", "P")])
     r = ftsm(View(G, ["D"]))
@@ -87,15 +87,15 @@ def test_root_stance_not_citer():
 def test_view_hides_world():
 
     G = generate_world(WorldConfig(), 3)
-    v = make_view(G, 3)
+    v = make_view(G, ON.k, 3)
     assert not hasattr(v, "truth") and not hasattr(v, "kind")
-    assert len(v.start) == WorldConfig().k
+    assert len(v.start) == ON.k
 
 
 def test_start_same_across_f():
 
-    a = make_view(generate_world(WorldConfig(f=1.0), 5), 5).start
-    b = make_view(generate_world(WorldConfig(f=1.7), 5), 5).start
+    a = make_view(generate_world(WorldConfig(f=1.0), 5), ON.k, 5).start
+    b = make_view(generate_world(WorldConfig(f=1.7), 5), ON.k, 5).start
     assert a == b
 
 
