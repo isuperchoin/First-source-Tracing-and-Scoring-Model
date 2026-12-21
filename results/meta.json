@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-22T04:10:07",
+  "git_commit": "0188edb03a2b81c0aebc6b7ed3bde82e550eca46",
+  "seeds": [
+    0,
+    499
+  ],
+  "algorithm": {
+    "p_hat": 0.7,
+    "k": 10,
+    "dedup_same_root": true,
+    "dedup_shared_source": true,
+    "ignore_sourceless": true
+  },
+  "default_world": {
+    "N_p": 5,
+    "cite_range": [
+      1,
+      3
+    ],
+    "p_xcite": 0.06,
+    "N_I": 200,
+    "p_ind": 0.0,
+    "f": 1.4,
+    "P_dRange": {
+      "정부 통계 및 조사": [
+        0.005,
+        0.03
+      ],
+      "논문 및 학술지": [
+        0.02,
+        0.1
+      ],
+      "언론 보도": [
+        0.08,
+        0.3
+      ],
+      "기업 및 업계 사이트": [
+        0.08,
+        0.2
+      ]
+    }
+  },
+  "python": "3.12.2",
+  "networkx": "3.7",
+  "numpy": "2.5.5",
+  "worlds": 18000,
+  "seconds": 128.6
+}
