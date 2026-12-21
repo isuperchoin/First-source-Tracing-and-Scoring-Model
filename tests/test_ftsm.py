@@ -13,7 +13,7 @@ def graph(nodes, edges):
     """nodes: {이름: (입장, 매체)}, edges: [(인용하는 문서, 인용된 문서)]"""
     G = nx.DiGraph()
     for n, (claim, media) in nodes.items():
-        G.add_node(n, claims=claim, media=media)
+        G.add_node(n, claim=claim, media=media)
     G.add_edges_from(edges)
     return G
 

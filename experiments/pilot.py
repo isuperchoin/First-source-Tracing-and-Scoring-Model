@@ -19,7 +19,7 @@ def report(world, algo, seeds):
     col = lambda k: [r[k] for r in rows]
 
     contested = np.mean([
-        0 < sum(d["claims"] == G.graph["truth"] for _, d in G.nodes(data=True)
+        0 < sum(d["claim"] == G.graph["truth"] for _, d in G.nodes(data=True)
                 if d["kind"] == "primary" and _.startswith("P")) < world.N_p
         for G in (generate_world(world, s) for s in seeds)])
 

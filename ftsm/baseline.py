@@ -12,6 +12,6 @@ class BaselineResult:
 
 
 def current_ai(view, algo: AlgorithmConfig = AlgorithmConfig()) -> BaselineResult:
-    claimss = [view.claims(d) for d in view.start]
-    n_A, n_B = claimss.count("A"), claimss.count("B")
+    seen = [view.claim(d) for d in view.start]
+    n_A, n_B = seen.count("A"), seen.count("B")
     return BaselineResult(prob_A(n_A, n_B, algo.p_hat), n_A, n_B)

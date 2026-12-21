@@ -10,8 +10,8 @@ NEWS = "언론 보도"
 
 def graph(nodes, edges):
     G = nx.DiGraph()
-    for n, (claims, media) in nodes.items():
-        G.add_node(n, claims=claims, media=media)
+    for n, (claim, media) in nodes.items():
+        G.add_node(n, claim=claim, media=media)
     G.add_edges_from(edges)
     return G
 

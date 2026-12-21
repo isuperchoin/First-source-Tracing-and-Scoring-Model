@@ -65,6 +65,6 @@ def ftsm(view, algo: AlgorithmConfig = AlgorithmConfig()) -> FTSMResult:
                          if view.media(r) != SOURCELESS_MEDIA})
 
 
-    n_A = sum(v for r, v in total.items() if view.claims(r) == "A")
-    n_B = sum(v for r, v in total.items() if view.claims(r) == "B")
+    n_A = sum(v for r, v in total.items() if view.claim(r) == "A")
+    n_B = sum(v for r, v in total.items() if view.claim(r) == "B")
     return FTSMResult(prob_A(n_A, n_B, algo.p_hat), n_A, n_B, dict(total))
